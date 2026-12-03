@@ -20,3 +20,4 @@
 - [Амелякин М. И.](../docs/md/amelyakin-report.md) — UC-02.
 - [Гогичашвили Г. Л.](../docs/md/gogichashvili-report.md) — UC-03.
 - [Качурский Е. А.](../docs/md/kachurskiy-report.md) — UC-04.
+- [Колотушкин Н. П.](../docs/md/kolotushkin-report.md) — UC-05.
