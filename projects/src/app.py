@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 DEMO_DATA = ROOT / "projects" / "data" / "demo.json"
-MENU_TITLE = "FishPlanet — главное меню"
+MENU_TITLE = "FishPlanet — учёт перемещений и смета"
 
 
 @lru_cache(maxsize=None)
@@ -38,10 +38,38 @@ def required_id(params, field):
     return value
 
 
-# HOOK_COUNTER
+def counter(data, params):
+    module = load_module("fish-counter")
+    pool_id = params.get("pool_id")
+    if pool_id is None:
+        return {"pools": [{"id": key, "name": name} for key, name in module.list_pools(data).items()]}
+    interval_id = params.get("interval_id")
+    if interval_id is not None:
+        interval = load_module("time-intervals").get_interval_movements(data, interval_id)
+        if interval is None:
+            raise LookupError(f"Интервал {interval_id} не найден.")
+        start, end = interval["interval"]["start"], interval["interval"]["end"]
+    else:
+        start, end = params.get("start"), params.get("end")
+    return module.count_fish(data, pool_id, start, end)
 
 
-# HOOK_INTERVALS
+def intervals(data, params):
+    module = load_module("time-intervals")
+    if params.get("interval_id") is None:
+        return {"intervals": module.list_intervals(data)}
+    result = module.get_interval_movements(data, required_id(params, "interval_id"))
+    if result is None:
+        raise LookupError("Интервал не найден.")
+    movement_id = params.get("movement_id")
+    if movement_id is not None:
+        if not any(item["id"] == movement_id for item in result["movements"]):
+            raise LookupError("В выбранном интервале нет такого перемещения.")
+        details = load_module("movement-details").get_movement_details(data, movement_id)
+        if details is None:
+            raise LookupError("Перемещение недоступно.")
+        result["details"] = details
+    return result
 
 
 def movement_details(data, params):
@@ -51,23 +79,31 @@ def movement_details(data, params):
     return result
 
 
-# HOOK_CONTROL
+def control(data, params):
+    module = load_module("admin-control")
+    user_id = required_id(params, "user_id")
+    if params.get("pool_id") is None:
+        return module.get_control_options(data, user_id)
+    return module.process_request(data, user_id, required_id(params, "pool_id"),
+                                  module.ACTION, params.get("confirm", False),
+                                  params.get("simulate_error", False))
 
 
-# HOOK_BUDGET
+def budget(data, params):
+    return load_module("budget-estimator").estimate_budget(data.get("budget"))
 
 
 # Значение: подпись, обработчик, поля интерактивного ввода.
 COMMANDS = {
-    # REGISTER_COUNTER
+    "count": ("Счётчик рыб", counter, (("pool_id", "ID бассейна", "int"), ("interval_id", "ID интервала", "int"))),
 
-    # REGISTER_INTERVALS
+    "interval": ("Временные интервалы", intervals, (("interval_id", "ID интервала", "int"), ("movement_id", "ID перемещения", "int"))),
 
     "details": ("Детали перемещения", movement_details, (("movement_id", "ID перемещения", "int"),)),
 
-    # REGISTER_CONTROL
+    "control": ("Управление перемещениями", control, (("user_id", "ID пользователя", "int"), ("pool_id", "ID бассейна", "int"), ("confirm", "Подтвердить имитацию да/нет", "bool"))),
 
-    # REGISTER_BUDGET
+    "budget": ("Смета проекта", budget, ()),
 }
 
 
