@@ -89,7 +89,8 @@ def control(data, params):
                                   params.get("simulate_error", False))
 
 
-# HOOK_BUDGET
+def budget(data, params):
+    return load_module("budget-estimator").estimate_budget(data.get("budget"))
 
 
 # Значение: подпись, обработчик, поля интерактивного ввода.
@@ -102,7 +103,7 @@ COMMANDS = {
 
     "control": ("Управление перемещениями", control, (("user_id", "ID пользователя", "int"), ("pool_id", "ID бассейна", "int"), ("confirm", "Подтвердить имитацию да/нет", "bool"))),
 
-    # REGISTER_BUDGET
+    "budget": ("Смета проекта", budget, ()),
 }
 
 
