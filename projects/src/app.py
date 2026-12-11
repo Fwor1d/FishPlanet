@@ -1,0 +1,146 @@
+"""Единая точка входа FishPlanet для консольных модулей ПЗ5 и ПЗ6."""
+
+import argparse
+from functools import lru_cache
+import importlib.util
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+DEMO_DATA = ROOT / "projects" / "data" / "demo.json"
+MENU_TITLE = "FishPlanet — главное меню"
+
+
+@lru_cache(maxsize=None)
+def load_module(name):
+    """Дефисы в именах каталогов ПЗ5 исключают обычный import."""
+    path = ROOT / "modules" / name / "main.py"
+    spec = importlib.util.spec_from_file_location("fishplanet_" + name.replace("-", "_"), path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Не удалось подключить модуль {name}.")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def read_data(path):
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError("Ожидается объект JSON.")
+    return data
+
+
+def required_id(params, field):
+    value = params.get(field)
+    if type(value) is not int or value < 1:
+        raise ValueError(f"{field}: укажите положительный целый ID.")
+    return value
+
+
+# HOOK_COUNTER
+
+
+# HOOK_INTERVALS
+
+
+# HOOK_DETAILS
+
+
+# HOOK_CONTROL
+
+
+# HOOK_BUDGET
+
+
+# Значение: подпись, обработчик, поля интерактивного ввода.
+COMMANDS = {
+    # REGISTER_COUNTER
+
+    # REGISTER_INTERVALS
+
+    # REGISTER_DETAILS
+
+    # REGISTER_CONTROL
+
+    # REGISTER_BUDGET
+}
+
+
+def dispatch(command, data, **params):
+    if command not in COMMANDS:
+        raise ValueError(f"Неизвестная команда {command!r}.")
+    return COMMANDS[command][1](data, params)
+
+
+def output(result):
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+def menu(data):
+    while True:
+        print("\n" + MENU_TITLE)
+        for key, (label, _, _) in COMMANDS.items():
+            print(f"{key} — {label}")
+        print("0 — Выход")
+        try:
+            command = input("Команда: ").strip()
+            if command in {"0", "выход"}:
+                return 0
+            if command not in COMMANDS:
+                raise ValueError("Выберите команду из меню.")
+            params = {}
+            for field, label, kind in COMMANDS[command][2]:
+                raw = input(label + ": ").strip()
+                if raw.casefold() == "отмена":
+                    break
+                if kind == "int":
+                    params[field] = int(raw)
+                elif kind == "bool":
+                    if raw.casefold() not in {"да", "нет"}:
+                        raise ValueError("Для подтверждения введите «да» или «нет».")
+                    params[field] = raw.casefold() == "да"
+                else:
+                    params[field] = raw
+            else:
+                output(dispatch(command, data, **params))
+        except (EOFError, KeyboardInterrupt):
+            print()
+            return 0
+        except (OSError, ValueError, LookupError, ImportError, RecursionError) as error:
+            print(f"Ошибка. {error}", file=sys.stderr)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Единое приложение FishPlanet.")
+    parser.add_argument("command", nargs="?", help="команда меню; без неё — интерактивный режим")
+    parser.add_argument("--data", type=Path, default=DEMO_DATA)
+    for name in ("pool-id", "interval-id", "movement-id", "user-id"):
+        parser.add_argument("--" + name, type=int)
+    parser.add_argument("--start")
+    parser.add_argument("--end")
+    decision = parser.add_mutually_exclusive_group()
+    decision.add_argument("--confirm", action="store_true")
+    decision.add_argument("--cancel", action="store_true")
+    parser.add_argument("--simulate-error", action="store_true")
+    args = parser.parse_args(argv)
+    try:
+        data = read_data(args.data)
+        if args.command is None:
+            return menu(data)
+        params = vars(args).copy()
+        params.pop("command")
+        params.pop("data")
+        result = dispatch(args.command, data, **params)
+        output(result)
+        return 1 if isinstance(result, dict) and result.get("status") == "failed" else 0
+    except PermissionError as error:
+        print(f"Ошибка. {error}", file=sys.stderr)
+        return 2 if error.errno is not None else 1
+    except (OSError, ValueError, LookupError, ImportError, RecursionError) as error:
+        print(f"Ошибка. {error}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
