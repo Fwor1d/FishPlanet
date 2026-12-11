@@ -1,0 +1,102 @@
+Проверка итоговой main 1016a6d7c785477a9b546414f3c2fb935140f33e
+test_budget_rejects_bad_types_and_identifies_field (test_pz6_integration.IntegrationTests.test_budget_rejects_bad_types_and_identifies_field) ... ok
+test_budget_under_equal_and_over_limit (test_pz6_integration.IntegrationTests.test_budget_under_equal_and_over_limit) ... ok
+test_cli_bad_json_missing_file_and_invalid_ids (test_pz6_integration.IntegrationTests.test_cli_bad_json_missing_file_and_invalid_ids) ... ok
+test_control_confirmation_cancellation_and_failure (test_pz6_integration.IntegrationTests.test_control_confirmation_cancellation_and_failure) ... ok
+test_employee_cannot_control (test_pz6_integration.IntegrationTests.test_employee_cannot_control) ... ok
+test_interval_drives_counter_including_timezone_and_boundaries (test_pz6_integration.IntegrationTests.test_interval_drives_counter_including_timezone_and_boundaries) ... ok
+test_interval_opens_details_of_selected_movement (test_pz6_integration.IntegrationTests.test_interval_opens_details_of_selected_movement) ... ok
+test_launch_outside_repository_and_failure_exit_code (test_pz6_integration.IntegrationTests.test_launch_outside_repository_and_failure_exit_code) ... ok
+test_menu_cancellation_and_end_of_input (test_pz6_integration.IntegrationTests.test_menu_cancellation_and_end_of_input) ... ok
+test_menu_recovers_after_invalid_input_and_permission_denial (test_pz6_integration.IntegrationTests.test_menu_recovers_after_invalid_input_and_permission_denial) ... ok
+test_missing_records_and_empty_interval (test_pz6_integration.IntegrationTests.test_missing_records_and_empty_interval) ... ok
+test_movement_outside_interval_is_rejected (test_pz6_integration.IntegrationTests.test_movement_outside_interval_is_rejected) ... ok
+test_original_data_is_not_changed (test_pz6_integration.IntegrationTests.test_original_data_is_not_changed) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.587s
+
+OK
+
+count --pool-id 2 --interval-id 2
+{
+  "pool_id": 2,
+  "pool_name": "Бассейн 2",
+  "start": "2026-11-20T10:00:00+03:00",
+  "end": "2026-11-20T11:00:00+03:00",
+  "counts_by_species": {
+    "Карп": 15,
+    "Форель": 4
+  },
+  "total": 19
+}
+
+interval --interval-id 2 --movement-id 101
+{
+  "interval": {
+    "id": 2,
+    "start": "2026-11-20T10:00:00+03:00",
+    "end": "2026-11-20T11:00:00+03:00"
+  },
+  "movements": [
+    {
+      "id": 101,
+      "occurred_at": "2026-11-20T10:00:00+03:00",
+      "species": "Карп",
+      "count": 12,
+      "destination_pool_id": 2
+    },
+    {
+      "id": 102,
+      "occurred_at": "2026-11-20T07:30:00Z",
+      "species": "Форель",
+      "count": 4,
+      "destination_pool_id": 2
+    },
+    {
+      "id": 103,
+      "occurred_at": "2026-11-20T11:00:00+03:00",
+      "species": "Карп",
+      "count": 3,
+      "destination_pool_id": 2
+    }
+  ],
+  "details": {
+    "id": 101,
+    "species": "Карп",
+    "count": 12,
+    "destination_pool_id": 2,
+    "destination_pool_name": "Бассейн 2",
+    "occurred_at": "2026-11-20T10:00:00+03:00",
+    "duration_seconds": 45
+  }
+}
+
+budget
+{
+  "budget_rub": 1000000,
+  "items": [
+    {
+      "name": "Оборудование",
+      "quantity": 2,
+      "unit_cost_rub": 150000,
+      "total_rub": 300000
+    },
+    {
+      "name": "Разработка",
+      "quantity": 1,
+      "unit_cost_rub": 500000,
+      "total_rub": 500000
+    },
+    {
+      "name": "Тестирование",
+      "quantity": 1,
+      "unit_cost_rub": 100000,
+      "total_rub": 100000
+    }
+  ],
+  "total_rub": 900000,
+  "remaining_rub": 100000,
+  "overrun_rub": 0,
+  "status": "within_budget"
+}
