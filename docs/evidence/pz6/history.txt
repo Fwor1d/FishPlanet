@@ -1,28 +1,33 @@
-*   a87be98 (HEAD -> integration/pz6) merge: подключить смету проекта
+*   740b516 (integration/gogichashvili-menu) merge: синхронизировать рабочую ветку с опубликованной ПЗ6
 |\  
-| * 0fdc2d8 (integration/kolotushkin-menu) feat: подключить budget в общий файл ПЗ6
-* |   3a91e17 merge: подключить административную имитацию
-|\ \  
-| * | 25ada90 (integration/kachurskiy-menu) feat: подключить control в общий файл ПЗ6
-| |/  
-* |   ab1d287 merge: подключить детали перемещения
-|\ \  
-| * | b57b9d4 (integration/gogichashvili-menu) feat: подключить details в общий файл ПЗ6
-| |/  
-* |   5c9fc85 merge: разрешить конфликт заголовка сохранив счётчик и интервалы
-|\ \  
-| * | 6ed0345 (integration/amelyakin-menu) feat: подключить interval в общий файл ПЗ6
-| |/  
-* |   8f4554e merge: подключить счётчик к общему меню
-|\ \  
+| * d403ae4 (HEAD -> integration/pz6, origin/integration/pz6) docs: оформить ПЗ6 и сохранить интеграционные проверки
+| *   a87be98 merge: подключить смету проекта
+| |\  
+| | * 0fdc2d8 (origin/integration/kolotushkin-menu, integration/kolotushkin-menu) feat: подключить budget в общий файл ПЗ6
+| * |   3a91e17 merge: подключить административную имитацию
+| |\ \  
+| | * | 25ada90 (origin/integration/kachurskiy-menu, integration/kachurskiy-menu) feat: подключить control в общий файл ПЗ6
+| | |/  
+| * |   ab1d287 merge: подключить детали перемещения
+| |\ \  
+| |/ /  
+|/| |   
+* | | b57b9d4 (origin/integration/gogichashvili-menu) feat: подключить details в общий файл ПЗ6
 | |/  
 |/|   
-| * b5ab75e (integration/sheykin-menu) feat: подключить count в общий файл ПЗ6
+| *   5c9fc85 merge: разрешить конфликт заголовка сохранив счётчик и интервалы
+| |\  
+| | * 6ed0345 (origin/integration/amelyakin-menu, integration/amelyakin-menu) feat: подключить interval в общий файл ПЗ6
+| |/  
+|/|   
+| * 8f4554e merge: подключить счётчик к общему меню
+|/| 
+| * b5ab75e (origin/integration/sheykin-menu, integration/sheykin-menu) feat: подключить count в общий файл ПЗ6
 |/  
 * 4e786d0 feat: создать общий контроллер и единый набор данных ПЗ6
 *   6a7dd58 merge: включить калькулятор сметы в ПЗ6
 |\  
-| * 9696b88 (kolotushkin/budget-estimator) feat: реализовать учебный калькулятор сметы UC-05
+| * 9696b88 (origin/kolotushkin/budget-estimator, kolotushkin/budget-estimator) feat: реализовать учебный калькулятор сметы UC-05
 |/  
 * 40a4160 (origin/main, origin/HEAD, main) Update README.md
 * 6e17ef7 Update README.md
@@ -88,7 +93,3 @@
 |/| | | /   
 | | |_|/    
 | |/| |     
-| * | | 845be2e feat: implement time intervals module
-|/ / /  
-* | | bc0fe97 Merge pull request #9 from Fwor1d/feature/movement-details
-|\| |
