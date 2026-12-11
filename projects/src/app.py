@@ -79,7 +79,14 @@ def movement_details(data, params):
     return result
 
 
-# HOOK_CONTROL
+def control(data, params):
+    module = load_module("admin-control")
+    user_id = required_id(params, "user_id")
+    if params.get("pool_id") is None:
+        return module.get_control_options(data, user_id)
+    return module.process_request(data, user_id, required_id(params, "pool_id"),
+                                  module.ACTION, params.get("confirm", False),
+                                  params.get("simulate_error", False))
 
 
 # HOOK_BUDGET
@@ -93,7 +100,7 @@ COMMANDS = {
 
     "details": ("Детали перемещения", movement_details, (("movement_id", "ID перемещения", "int"),)),
 
-    # REGISTER_CONTROL
+    "control": ("Управление перемещениями", control, (("user_id", "ID пользователя", "int"), ("pool_id", "ID бассейна", "int"), ("confirm", "Подтвердить имитацию да/нет", "bool"))),
 
     # REGISTER_BUDGET
 }
