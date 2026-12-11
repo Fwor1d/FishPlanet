@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 DEMO_DATA = ROOT / "projects" / "data" / "demo.json"
-MENU_TITLE = "FishPlanet — главное меню"
+MENU_TITLE = "FishPlanet — меню подсчёта рыб"
 
 
 @lru_cache(maxsize=None)
@@ -38,7 +38,20 @@ def required_id(params, field):
     return value
 
 
-# HOOK_COUNTER
+def counter(data, params):
+    module = load_module("fish-counter")
+    pool_id = params.get("pool_id")
+    if pool_id is None:
+        return {"pools": [{"id": key, "name": name} for key, name in module.list_pools(data).items()]}
+    interval_id = params.get("interval_id")
+    if interval_id is not None:
+        interval = load_module("time-intervals").get_interval_movements(data, interval_id)
+        if interval is None:
+            raise LookupError(f"Интервал {interval_id} не найден.")
+        start, end = interval["interval"]["start"], interval["interval"]["end"]
+    else:
+        start, end = params.get("start"), params.get("end")
+    return module.count_fish(data, pool_id, start, end)
 
 
 # HOOK_INTERVALS
@@ -55,7 +68,7 @@ def required_id(params, field):
 
 # Значение: подпись, обработчик, поля интерактивного ввода.
 COMMANDS = {
-    # REGISTER_COUNTER
+    "count": ("Счётчик рыб", counter, (("pool_id", "ID бассейна", "int"), ("interval_id", "ID интервала", "int"))),
 
     # REGISTER_INTERVALS
 
