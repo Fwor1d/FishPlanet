@@ -1,0 +1,33 @@
+Проверка каждой версии после merge
+Python 3.11.9
+База общих веток 4e786d0a7ae61690bfd4ceaf369ced6581b48bba
+
+8f4554e7040600a924c39e5620947ffa76d1779c merge: подключить счётчик к общему меню
+count: PASS
+menu: PASS
+
+5c9fc851f5b5f64c8af29d02745e1f719745b08d merge: разрешить конфликт заголовка сохранив счётчик и интервалы
+count: PASS
+interval: PASS
+menu: PASS
+
+ab1d287ec9cf97510c367ee840c7831c7a5d705c merge: подключить детали перемещения
+count: PASS
+interval: PASS
+details: PASS
+menu: PASS
+
+3a91e17767021051a92e7b6bc02fbaed5a2136f0 merge: подключить административную имитацию
+count: PASS
+interval: PASS
+details: PASS
+control: PASS
+menu: PASS
+
+a87be98b8244428b7bd58278f5da5a59e042f379 merge: подключить смету проекта
+count: PASS
+interval: PASS
+details: PASS
+control: PASS
+budget: PASS
+menu: PASS

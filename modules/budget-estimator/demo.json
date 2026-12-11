@@ -1,0 +1,8 @@
+{
+  "budget_rub": 1000000,
+  "items": [
+    {"name": "Оборудование", "quantity": 2, "unit_cost_rub": 150000},
+    {"name": "Разработка", "quantity": 1, "unit_cost_rub": 500000},
+    {"name": "Тестирование", "quantity": 1, "unit_cost_rub": 100000}
+  ]
+}

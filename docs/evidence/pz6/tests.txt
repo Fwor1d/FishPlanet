@@ -1,0 +1,19 @@
+Python 3.11.9
+test_budget_rejects_bad_types_and_identifies_field (test_pz6_integration.IntegrationTests.test_budget_rejects_bad_types_and_identifies_field) ... ok
+test_budget_under_equal_and_over_limit (test_pz6_integration.IntegrationTests.test_budget_under_equal_and_over_limit) ... ok
+test_cli_bad_json_missing_file_and_invalid_ids (test_pz6_integration.IntegrationTests.test_cli_bad_json_missing_file_and_invalid_ids) ... ok
+test_control_confirmation_cancellation_and_failure (test_pz6_integration.IntegrationTests.test_control_confirmation_cancellation_and_failure) ... ok
+test_employee_cannot_control (test_pz6_integration.IntegrationTests.test_employee_cannot_control) ... ok
+test_interval_drives_counter_including_timezone_and_boundaries (test_pz6_integration.IntegrationTests.test_interval_drives_counter_including_timezone_and_boundaries) ... ok
+test_interval_opens_details_of_selected_movement (test_pz6_integration.IntegrationTests.test_interval_opens_details_of_selected_movement) ... ok
+test_launch_outside_repository_and_failure_exit_code (test_pz6_integration.IntegrationTests.test_launch_outside_repository_and_failure_exit_code) ... ok
+test_menu_cancellation_and_end_of_input (test_pz6_integration.IntegrationTests.test_menu_cancellation_and_end_of_input) ... ok
+test_menu_recovers_after_invalid_input_and_permission_denial (test_pz6_integration.IntegrationTests.test_menu_recovers_after_invalid_input_and_permission_denial) ... ok
+test_missing_records_and_empty_interval (test_pz6_integration.IntegrationTests.test_missing_records_and_empty_interval) ... ok
+test_movement_outside_interval_is_rejected (test_pz6_integration.IntegrationTests.test_movement_outside_interval_is_rejected) ... ok
+test_original_data_is_not_changed (test_pz6_integration.IntegrationTests.test_original_data_is_not_changed) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.705s
+
+OK
