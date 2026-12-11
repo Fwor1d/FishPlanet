@@ -37,8 +37,8 @@ python3 projects/src/app.py
 | Компонент | Фактический интерфейс | Решение контроллера |
 | --- | --- | --- |
 | Все модули ПЗ5 | Файл main.py в каталоге с дефисом | importlib загружает каждый файл в отдельное пространство имён, без запуска его CLI |
-| UC-02 → UC-01 | interval_id → interval.start и interval.end | Границы найденного интервала передаются в count_fish вместе с pool_id |
-| UC-02 → UC-03 | movements с id → movement_id | Проверяется принадлежность записи выбранному интервалу, затем вызывается get_movement_details |
+| UC-02  UC-01 | interval_id interval.start и interval.end | Границы найденного интервала передаются в count_fish вместе с pool_id |
+| UC-02  UC-03 | movements с id  movement_id | Проверяется принадлежность записи выбранному интервалу, затем вызывается get_movement_details |
 | UC-03 | Словарь либо None | None преобразуется в понятную ошибку отсутствующей записи |
 | UC-04 | user_id, pool_id, action, confirmed, simulate_failure | action берётся из модуля; confirm и simulate_error адаптируются к именам параметров функции |
 | UC-05 | Отдельный объект budget_rub и items | Из общего набора передаётся только data["budget"] |
