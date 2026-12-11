@@ -44,7 +44,11 @@ def required_id(params, field):
 # HOOK_INTERVALS
 
 
-# HOOK_DETAILS
+def movement_details(data, params):
+    result = load_module("movement-details").get_movement_details(data, required_id(params, "movement_id"))
+    if result is None:
+        raise LookupError("Перемещение недоступно.")
+    return result
 
 
 # HOOK_CONTROL
@@ -59,7 +63,7 @@ COMMANDS = {
 
     # REGISTER_INTERVALS
 
-    # REGISTER_DETAILS
+    "details": ("Детали перемещения", movement_details, (("movement_id", "ID перемещения", "int"),)),
 
     # REGISTER_CONTROL
 
