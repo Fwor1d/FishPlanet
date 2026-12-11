@@ -50,7 +50,8 @@ def required_id(params, field):
 # HOOK_CONTROL
 
 
-# HOOK_BUDGET
+def budget(data, params):
+    return load_module("budget-estimator").estimate_budget(data.get("budget"))
 
 
 # Значение: подпись, обработчик, поля интерактивного ввода.
@@ -63,7 +64,7 @@ COMMANDS = {
 
     # REGISTER_CONTROL
 
-    # REGISTER_BUDGET
+    "budget": ("Смета проекта", budget, ()),
 }
 
 
