@@ -1,0 +1,94 @@
+*   a87be98 (HEAD -> integration/pz6) merge: подключить смету проекта
+|\  
+| * 0fdc2d8 (integration/kolotushkin-menu) feat: подключить budget в общий файл ПЗ6
+* |   3a91e17 merge: подключить административную имитацию
+|\ \  
+| * | 25ada90 (integration/kachurskiy-menu) feat: подключить control в общий файл ПЗ6
+| |/  
+* |   ab1d287 merge: подключить детали перемещения
+|\ \  
+| * | b57b9d4 (integration/gogichashvili-menu) feat: подключить details в общий файл ПЗ6
+| |/  
+* |   5c9fc85 merge: разрешить конфликт заголовка сохранив счётчик и интервалы
+|\ \  
+| * | 6ed0345 (integration/amelyakin-menu) feat: подключить interval в общий файл ПЗ6
+| |/  
+* |   8f4554e merge: подключить счётчик к общему меню
+|\ \  
+| |/  
+|/|   
+| * b5ab75e (integration/sheykin-menu) feat: подключить count в общий файл ПЗ6
+|/  
+* 4e786d0 feat: создать общий контроллер и единый набор данных ПЗ6
+*   6a7dd58 merge: включить калькулятор сметы в ПЗ6
+|\  
+| * 9696b88 (kolotushkin/budget-estimator) feat: реализовать учебный калькулятор сметы UC-05
+|/  
+* 40a4160 (origin/main, origin/HEAD, main) Update README.md
+* 6e17ef7 Update README.md
+* bdcfa1c Update README.md
+* 93a0b54 Update kolotushkin-report.md
+* bf7882b Create kolotushkin-report.md
+*   c03eaa6 Merge pull request #22 from Fwor1d/amelyakin/time-intervals
+|\  
+| * f7e6a89 (origin/amelyakin/time-intervals) docs: map practice 5 tasks in time-intervals README
+| * ae0af49 docs: link functional requirements in time-intervals README
+| * 9c38b08 feat: implement time intervals module
+* |   819ab04 Merge pull request #19 from Fwor1d/docs/budget-estimation-proposal
+|\ \  
+| * | 5a0f75b (origin/docs/budget-estimation-proposal) docs: assign budget estimation to Nikita Kolotushkin
+| * | 4281612 docs: propose project budget estimation module
+* | |   e71acef Merge pull request #21 from Fwor1d/gogichashvili/movement-details
+|\ \ \  
+| * | | d644b10 (origin/gogichashvili/movement-details) docs: map practice 5 tasks in movement-details README
+* | | |   930c94c Merge pull request #20 from Fwor1d/kachurskiy/admin-control
+|\ \ \ \  
+| |_|/ /  
+|/| | |   
+| * | | 5e6714d (origin/kachurskiy/admin-control) docs: map practice 5 tasks in admin-control README
+* | | |   aff1e15 Merge pull request #18 from Fwor1d/amelyakin/time-intervals
+|\ \ \ \  
+| * | | | 3e6c810 docs: map practice 5 tasks in time-intervals README
+| * | | | ab438f3 docs: link functional requirements in time-intervals README
+* | | | |   0d0e6cd Merge pull request #17 from Fwor1d/sheykin/fish-counter
+|\ \ \ \ \  
+| * | | | | 1b95ab0 (origin/sheykin/fish-counter) docs: map practice 5 tasks in fish-counter README
+| * | | | | c80c956 docs: link functional requirements in fish-counter README
+* | | | | |   a223b06 Merge pull request #16 from Fwor1d/docs/pz-source-materials
+|\ \ \ \ \ \  
+| * | | | | | e4ff2d7 (origin/docs/pz-source-materials) docs: add source materials for practices 1 and 5
+|/ / / / / /  
+* | | | | | 53bb9f6 Update README.md
+* | | | | | d69bd41 Fix formatting of ПЗ № 5 link in README
+* | | | | |   55b85bb Merge pull request #13 from Fwor1d/docs/pz5-module-index
+|\ \ \ \ \ \  
+| * | | | | | 9488441 (origin/docs/pz5-module-index) docs: add practice 5 module index
+* | | | | | |   a5f0bd0 Merge pull request #15 from Fwor1d/kachurskiy/admin-control
+|\ \ \ \ \ \ \  
+| | |_|_|/ / /  
+| |/| | | | |   
+| * | | | | | a74d415 docs: link functional requirements in admin-control README
+* | | | | | |   9d0f7e1 Merge pull request #14 from Fwor1d/gogichashvili/movement-details
+|\ \ \ \ \ \ \  
+| |_|/ / / / /  
+|/| | | | / /   
+| | |_|_|/ /    
+| |/| | | |     
+| * | | | | 178b781 docs: link functional requirements in movement-details README
+* | | | | |   d06b851 Merge pull request #12 from Fwor1d/sheykin/fish-counter
+|\ \ \ \ \ \  
+| | |_|/ / /  
+| |/| | | |   
+| * | | | | da81d01 feat: implement fish counter module
+| | |_|_|/  
+| |/| | |   
+* | | | |   3aebed6 Merge pull request #11 from Fwor1d/amelyakin/time-intervals
+|\ \ \ \ \  
+| |/ / / /  
+|/| | | /   
+| | |_|/    
+| |/| |     
+| * | | 845be2e feat: implement time intervals module
+|/ / /  
+* | | bc0fe97 Merge pull request #9 from Fwor1d/feature/movement-details
+|\| |
