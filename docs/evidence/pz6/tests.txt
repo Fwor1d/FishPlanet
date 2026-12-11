@@ -14,6 +14,6 @@ test_movement_outside_interval_is_rejected (test_pz6_integration.IntegrationTest
 test_original_data_is_not_changed (test_pz6_integration.IntegrationTests.test_original_data_is_not_changed) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 0.705s
+Ran 13 tests in 0.586s
 
 OK

@@ -1,0 +1,29 @@
+740b5160b3838f6d5d550a5fcf599239641cea38
+b57b9d411093962e3c1b125e332ed1f11b87d3a8 d403ae4badc77dc4c6ebf4c49d7ff066766e45ee
+merge: синхронизировать рабочую ветку с опубликованной ПЗ6
+*   740b516 (HEAD -> integration/gogichashvili-menu) merge: синхронизировать рабочую ветку с опубликованной ПЗ6
+|\  
+| * d403ae4 (origin/integration/pz6, integration/pz6) docs: оформить ПЗ6 и сохранить интеграционные проверки
+| *   a87be98 merge: подключить смету проекта
+| |\  
+| | * 0fdc2d8 (origin/integration/kolotushkin-menu, integration/kolotushkin-menu) feat: подключить budget в общий файл ПЗ6
+| * |   3a91e17 merge: подключить административную имитацию
+| |\ \  
+| | * | 25ada90 (origin/integration/kachurskiy-menu, integration/kachurskiy-menu) feat: подключить control в общий файл ПЗ6
+| | |/  
+| * |   ab1d287 merge: подключить детали перемещения
+| |\ \  
+| |/ /  
+|/| |   
+* | | b57b9d4 (origin/integration/gogichashvili-menu) feat: подключить details в общий файл ПЗ6
+| |/  
+|/|   
+| *   5c9fc85 merge: разрешить конфликт заголовка сохранив счётчик и интервалы
+| |\  
+| | * 6ed0345 (origin/integration/amelyakin-menu, integration/amelyakin-menu) feat: подключить interval в общий файл ПЗ6
+| |/  
+|/|   
+| * 8f4554e merge: подключить счётчик к общему меню
+|/| 
+| * b5ab75e (origin/integration/sheykin-menu, integration/sheykin-menu) feat: подключить count в общий файл ПЗ6
+|/  
