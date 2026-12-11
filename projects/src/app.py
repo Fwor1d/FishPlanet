@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 DEMO_DATA = ROOT / "projects" / "data" / "demo.json"
-MENU_TITLE = "FishPlanet — главное меню"
+MENU_TITLE = "FishPlanet — меню просмотра интервалов"
 
 
 @lru_cache(maxsize=None)
@@ -41,7 +41,22 @@ def required_id(params, field):
 # HOOK_COUNTER
 
 
-# HOOK_INTERVALS
+def intervals(data, params):
+    module = load_module("time-intervals")
+    if params.get("interval_id") is None:
+        return {"intervals": module.list_intervals(data)}
+    result = module.get_interval_movements(data, required_id(params, "interval_id"))
+    if result is None:
+        raise LookupError("Интервал не найден.")
+    movement_id = params.get("movement_id")
+    if movement_id is not None:
+        if not any(item["id"] == movement_id for item in result["movements"]):
+            raise LookupError("В выбранном интервале нет такого перемещения.")
+        details = load_module("movement-details").get_movement_details(data, movement_id)
+        if details is None:
+            raise LookupError("Перемещение недоступно.")
+        result["details"] = details
+    return result
 
 
 # HOOK_DETAILS
@@ -57,7 +72,7 @@ def required_id(params, field):
 COMMANDS = {
     # REGISTER_COUNTER
 
-    # REGISTER_INTERVALS
+    "interval": ("Временные интервалы", intervals, (("interval_id", "ID интервала", "int"), ("movement_id", "ID перемещения", "int"))),
 
     # REGISTER_DETAILS
 
